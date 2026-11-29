@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7C3AED">
+  <title>Mi Primer Dinero 💰</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1>💰 Mi Primer Dinero</h1>
+    <p>Aprende a cuidar tu dinero</p>
+  </header>
+
+  <main>
+
+    <!-- ========== PANTALLA 1: MI ALCANCÍA ========== -->
+    <section id="pantalla-alcancia" class="pantalla activa">
+      <h2>🐷 Mi Alcancía</h2>
+      <p class="ayuda">Anota tu dinero de esta semana y ve cuánto puedes ahorrar.</p>
+
+      <div class="tarjeta">
+        <label for="dinero-recibido">💵 ¿Cuánto dinero te dieron esta semana?</label>
+        <div class="campo-dinero">
+          <span>$</span>
+          <input type="number" id="dinero-recibido" min="0" inputmode="decimal" placeholder="100">
+        </div>
+
+        <label for="dinero-gastado">🛒 ¿Cuánto gastaste?</label>
+        <div class="campo-dinero">
+          <span>$</span>
+          <input type="number" id="dinero-gastado" min="0" inputmode="decimal" placeholder="60">
+        </div>
+      </div>
+
+      <div class="tarjeta resultado">
+        <p class="etiqueta">Te queda para ahorrar:</p>
+        <p class="cantidad-grande" id="ahorro-cantidad">$0</p>
+        <div class="barra">
+          <div class="barra-relleno" id="ahorro-barra"></div>
+        </div>
+        <p class="mensaje" id="ahorro-mensaje">Escribe tus números para empezar 👆</p>
+      </div>
+
+      <button class="boton boton-morado" id="boton-guardar-semana">💾 Guardar semana</button>
+      <p class="aviso" id="aviso-guardado"></p>
+
+      <div class="tarjeta" id="historial-caja">
+        <h3>📅 Mis semanas</h3>
+        <p class="total-ahorrado">Llevas ahorrado en total: <strong id="total-ahorrado">$0</strong></p>
+        <ul id="lista-semanas" class="lista-semanas"></ul>
+        <button class="boton-chico" id="boton-borrar-historial">🗑️ Borrar mis semanas</button>
+      </div>
+    </section>
+
+    <!-- ========== PANTALLA 2: ¿NECESITO O QUIERO? ========== -->
+    <section id="pantalla-juego" class="pantalla">
+      <h2>🤔 ¿Necesito o Quiero?</h2>
+
+      <div id="juego-inicio" class="tarjeta centro">
+        <p class="emoji-gigante">🎮</p>
+        <p>Te vamos a mostrar <strong>10 cosas</strong>.</p>
+        <p><strong>Necesito</strong> = algo que te hace falta para vivir bien o estudiar.</p>
+        <p><strong>Quiero</strong> = algo que te gusta, pero puedes vivir sin eso.</p>
+        <button class="boton boton-morado" id="boton-empezar-juego">▶️ ¡Empezar a jugar!</button>
+      </div>
+
+      <div id="juego-ronda" class="oculto">
+        <div class="juego-info">
+          <span id="juego-numero">Ronda 1 de 10</span>
+          <span id="juego-puntos">⭐ 0 puntos</span>
+        </div>
+
+        <div class="tarjeta centro objeto">
+          <p class="emoji-gigante" id="objeto-emoji">👟</p>
+          <p class="objeto-nombre" id="objeto-nombre">Tenis nuevos</p>
+        </div>
+
+        <div class="botones-juego" id="botones-juego">
+          <button class="boton boton-verde" id="boton-necesito">✅ NECESITO</button>
+          <button class="boton boton-amarillo" id="boton-quiero">💛 QUIERO</button>
+        </div>
+
+        <div id="juego-respuesta" class="tarjeta respuesta oculto">
+          <p class="respuesta-titulo" id="respuesta-titulo"></p>
+          <p id="respuesta-texto"></p>
+          <button class="boton boton-morado" id="boton-siguiente">➡️ Siguiente</button>
+        </div>
+      </div>
+
+      <div id="juego-final" class="tarjeta centro oculto">
+        <p class="emoji-gigante" id="final-emoji">🏆</p>
+        <p class="etiqueta">Tu puntaje:</p>
+        <p class="cantidad-grande" id="final-puntos">0</p>
+        <p class="mensaje" id="final-mensaje"></p>
+        <button class="boton boton-morado" id="boton-reiniciar-juego">🔄 Jugar otra vez</button>
+      </div>
+    </section>
+
+    <!-- ========== PANTALLA 3: MI RETO DE AHORRO ========== -->
+    <section id="pantalla-reto" class="pantalla">
+      <h2>🎯 Mi Reto de Ahorro</h2>
+      <p class="ayuda">Ponte una meta y descubre cuándo la vas a lograr.</p>
+
+      <div class="tarjeta">
+        <label for="meta-nombre">🎁 Quiero comprar...</label>
+        <input type="text" id="meta-nombre" maxlength="40" placeholder="Una bicicleta">
+
+        <label for="meta-costo">🏷️ ¿Cuánto cuesta?</label>
+        <div class="campo-dinero">
+          <span>$</span>
+          <input type="number" id="meta-costo" min="0" inputmode="decimal" placeholder="1500">
+        </div>
+
+        <label for="meta-semanal">🐷 ¿Cuánto puedes ahorrar cada semana?</label>
+        <div class="campo-dinero">
+          <span>$</span>
+          <input type="number" id="meta-semanal" min="0" inputmode="decimal" placeholder="50">
+        </div>
+      </div>
+
+      <div class="tarjeta resultado" id="reto-resultado">
+        <p class="etiqueta" id="reto-titulo">Tu meta</p>
+        <p class="cantidad-grande" id="reto-semanas">¿? semanas</p>
+        <p class="ayuda" id="reto-detalle">Llena los datos de arriba 👆</p>
+
+        <div class="barra">
+          <div class="barra-relleno barra-morada" id="reto-barra"></div>
+        </div>
+        <p class="progreso-texto" id="reto-progreso">Llevas $0 de $0</p>
+        <p class="mensaje" id="reto-mensaje"></p>
+
+        <button class="boton boton-verde" id="boton-ahorre">➕ ¡Ya ahorré esta semana!</button>
+        <button class="boton-chico" id="boton-quitar">↩️ Quitar una semana</button>
+        <button class="boton-chico" id="boton-nueva-meta">🆕 Empezar otra meta</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== MENÚ DE ABAJO ========== -->
+  <nav class="menu">
+    <button class="menu-boton activo" data-pantalla="pantalla-alcancia">
+      <span class="menu-emoji">🐷</span>
+      <span>Alcancía</span>
+    </button>
+    <button class="menu-boton" data-pantalla="pantalla-juego">
+      <span class="menu-emoji">🤔</span>
+      <span>¿Necesito?</span>
+    </button>
+    <button class="menu-boton" data-pantalla="pantalla-reto">
+      <span class="menu-emoji">🎯</span>
+      <span>Mi Reto</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
