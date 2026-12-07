@@ -39,21 +39,29 @@ button, input {
 
 /* ========== ENCABEZADO ========== */
 .encabezado {
-  background: linear-gradient(135deg, var(--morado), var(--morado-oscuro));
-  color: white;
+  background: white;
   text-align: center;
-  padding: 20px 16px 26px;
+  padding: 16px 16px 14px;
   border-bottom: 6px solid var(--amarillo);
+  box-shadow: 0 6px 0 var(--morado);
+  margin-bottom: 6px;
 }
 
 .encabezado h1 {
-  font-size: 1.7rem;
-  font-weight: 900;
+  line-height: 0;
+}
+
+.logo {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
 }
 
 .encabezado p {
-  font-size: 1rem;
-  opacity: 0.9;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--morado);
+  margin-top: 6px;
 }
 
 /* ========== PANTALLAS ========== */
