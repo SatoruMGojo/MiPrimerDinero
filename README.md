@@ -18,6 +18,10 @@ Abre `index.html` en cualquier navegador. No hay que instalar nada.
 La app no pide nombre ni correo y no manda datos a ningún lado.
 Lo que guardas se queda solo en tu navegador (localStorage).
 
+## Créditos
+
+Hecho por **Gabriel García**.
+
 ## Hecha con
 
 HTML, CSS y JavaScript, sin librerías.
